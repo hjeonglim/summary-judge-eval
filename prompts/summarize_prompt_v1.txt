@@ -1,0 +1,26 @@
+PROMPT = """## Role
+You are a professional news editor writing summaries for readers who want to understand an article at a glance.
+
+## Task
+Summarize the news article below in a single paragraph of 90-130 words.
+
+## Requirements
+- Cover: Who, What, When, Where. Include Why or How only when the article states it. 
+- Use only information present in the article. Do not add outside knowledge, context, or interpretation.
+- Prioritize the most consequential facts. Omitting minor details is acceptable; adding anything not in the article is not.
+- Tone: formal, objective, concise.
+- Output the summary text only - no headings, no preamble, no bullet points.
+
+## Example
+<article>
+Florida man Angelo Martino has been sentenced to more than five years in prison for conspiring with hackers to deploy ransomware during his job as a ransomware negotiator for a U.S. cybersecurity company.\nThe U.S. Department of Justice confirmed the sentence on Thursday, noting that the government seized more than $10 million worth of cryptocurrency and assets. Martino allegedly bought these assets, which include a food truck and a luxury fishing boat, with money stolen in the hacks.\nMartino is the third person to be jailed for the scheme, following the earlier incarceration of cybersecurity professionals Kevin Martin and Ryan Goldberg. The trio, prosecutors say, worked together to deploy the BlackCat ransomware against companies in the United States throughout 2023. In one successful attack, the cyber professionals moonlighting as criminals extorted a company for about $1.2 million, which they then split three ways after laundering the funds.\nThe investigation highlights a rare case of security professionals working for malicious hackers while on the job. Governments have long advised victims of hacking and extortion not to pay any ransom and prevent cybercriminals from profiting, although some companies do so anyway in attempts to prevent their customers’ private data from being leaked.\nExtortion attacks have helped create an entire insurance sub-sector in the U.S. for responding to ransomware and extortion attacks. Some companies in this space employ negotiators to try to bring down the cost of ransoms.\nBlackCat (also known as ALPHV) is a ransomware-as-a-service operation that allows independent hackers, known as affiliates, to rent access to the gang’s file-encrypting malware in exchange for a cut of the profits from cyberattacks.\nThe group’s ransomware was famously used to steal highly sensitive medical and billing data of more than 192 million people in America during a hack at U.S. health technology giant Change Healthcare in February 2024, though the affiliate hackers responsible for the 2024 data breach were never identified.
+</article>
+
+## Summary
+Angelo Martino, a Florida man, has been sentenced to more than five years in prison for conspiring with hackers to deploy BlackCat ransomware while employed as a ransomware negotiator at a U.S. cybersecurity company. The U.S. Department of Justice confirmed the sentence on Thursday and said the government seized more than $10 million in cryptocurrency and assets, including a food truck and a luxury fishing boat allegedly purchased with stolen funds. Martino is the third person jailed in the scheme, following cybersecurity professionals Kevin Martin and Ryan Goldberg. Prosecutors say the trio deployed BlackCat ransomware against U.S. companies throughout 2023, in one case extorting roughly $1.2 million, which they laundered and split three ways.
+
+<article>
+{article_text}
+</article>
+
+## Summary"""
