@@ -3,7 +3,7 @@ import json
 
 model_summaries = "../data/model_summary.jsonl"
 original_articles = "../data/eval_dataset.jsonl"
-output_path = "../data/annotation_pool.csv"
+output_path = "../data/defect_candidates.csv"
 
 with (open(model_summaries, "r", encoding="utf-8") as summaries_in,
       open(original_articles, "r", encoding="utf-8") as articles_in
