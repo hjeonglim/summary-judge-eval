@@ -83,4 +83,4 @@ with open(annotation_mapping, "w", newline="", encoding="utf-8") as f:
     writer.writeheader()
     writer.writerows(pool)
 
-print(f"annotation set: {len(pool)} items (20 defective, 50 clean)")
+print(f"annotation set: {len(pool)} items (20 defective, 50 clean)") 
