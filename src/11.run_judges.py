@@ -9,23 +9,23 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-JUDGE_MODEL = "gpt-5.6-terra"
+JUDGE_MODEL = "gpt-5.6-luna"
 PROMPT = "judge_prompt_v2"
 REASONING_EFFORT = "low"
-LIMIT = None                  # cost test. None = full run.
+TEST_IDS = None
 SLEEP_SEC = 4
 MAX_OUTPUT_TOKENS = 2000
 MAX_RETRIES = 3
 
 # Open AI's pricing - standard (short-context) rates
 # --- Tera ---
-PRICE_IN_PER_M = 2.00
-PRICE_CACHED_IN_PER_M = 0.20
-PRICE_OUT_PER_M = 12.00
+# PRICE_IN_PER_M = 2.00
+# PRICE_CACHED_IN_PER_M = 0.20
+# PRICE_OUT_PER_M = 12.00
 # --- Luna ---
-# PRICE_IN_PER_M = 0.20
-# PRICE_CACHED_IN_PER_M = 0.02
-# PRICE_OUT_PER_M = 1.20
+PRICE_IN_PER_M = 0.20
+PRICE_CACHED_IN_PER_M = 0.02
+PRICE_OUT_PER_M = 1.20
 
 DIMENSIONS = ["faithfulness", "coverage", "conciseness", "coherence"]
 
@@ -120,9 +120,10 @@ except FileNotFoundError:
    pass
 print(f"{len(done_ids)} already done.")
 
-todo = [r for r in data if r["id"] not in done_ids]
-if LIMIT:
-   todo = todo[:LIMIT]
+todo = [r for r in data if r["id"] not in done_ids] 
+if TEST_IDS:
+   todo = [r for r in todo if r["id"] in TEST_IDS]
+
 print(f"Scoring {len(todo)} rows.") 
 
 # --- run ---
@@ -169,5 +170,5 @@ for n, row in enumerate(todo, 1):
     time.sleep(SLEEP_SEC)
 
 print(f"\ndone. cost this run: ${total_cost:.4f}")
-if LIMIT:
+if TEST_IDS:
     print(f"projected for 200: ~${total_cost / len(todo) * 200:.2f}")

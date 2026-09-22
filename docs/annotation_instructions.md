@@ -116,7 +116,8 @@ it isn't a 5.
 
 **Why not 2:** No fact was invented or reversed. The December timeline and the
 analysts are both real; only the strength of the claim drifted. A 2 is for clear
-factual errors - changed numbers, reversed relationships, or stated as fact.
+factual errors - changed numbers, reversed relationships, unsupported claims,
+or stated as fact.
 
 ---
 
