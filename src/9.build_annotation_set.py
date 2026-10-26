@@ -2,10 +2,10 @@ import csv
 import json
 import random
 
-defects_input = "../data/summaries_with_defects.csv"
+defects_input = "../data/private/summaries_with_defects.csv"
 summaries_input = "../data/model_summary.jsonl"
-articles_input = "../data/eval_dataset.jsonl"
-annotation_output = "../data/annotation_set.csv"
+articles_input = "../data/private/eval_dataset.jsonl"
+annotation_output = "../data/private/annotation_set.csv"
 annotation_mapping = "../data/annotation_mapping.csv"
 
 DEFECT_TYPES = ["numeric_distortion", "intrinsic_hallucination",

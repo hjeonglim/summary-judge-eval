@@ -1,10 +1,10 @@
 import csv
 import json
 
-defects_input = "../data/summaries_with_defects.csv"
-eval_dataset = "../data/eval_dataset.jsonl"
+defects_input = "../data/private/summaries_with_defects.csv"
+eval_dataset = "../data/private/eval_dataset.jsonl"
 summaries_input = "../data/model_summary.jsonl"
-judge_set = "../data/judge_set.jsonl" 
+judge_set = "../data/private/judge_set.jsonl" 
 
 # --- Load everything first ---
 with open(defects_input, "r", encoding="utf-8") as f:

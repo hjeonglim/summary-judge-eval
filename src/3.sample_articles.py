@@ -1,8 +1,8 @@
 import json
 import random
 
-input_path = "../data/accepted_articles.jsonl"
-output_path = "../data/eval_dataset.jsonl"
+input_path = "../data/private/accepted_articles.jsonl"
+output_path = "../data/private/eval_dataset.jsonl"
 
 with (
     open(input_path, "r", encoding="utf-8") as f_input,

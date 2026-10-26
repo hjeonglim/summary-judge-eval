@@ -29,7 +29,7 @@ PRICE_OUT_PER_M = 1.20
 
 DIMENSIONS = ["faithfulness", "coverage", "conciseness", "coherence"]
 
-judge_set = "../data/judge_set.jsonl"
+judge_set = "../data/private/judge_set.jsonl"
 prompt_path = f"../prompts/{PROMPT}.txt"
 output_path = f"../data/judge_scores_{JUDGE_MODEL}.jsonl"
 

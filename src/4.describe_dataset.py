@@ -3,7 +3,7 @@ import statistics
 from collections import Counter
 
 
-input_path = "../data/eval_dataset.jsonl"
+input_path = "../data/private/eval_dataset.jsonl"
 
 with open(input_path, "r", encoding="utf-8") as f:
     data = [json.loads(l) for l in f]

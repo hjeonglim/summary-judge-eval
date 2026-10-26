@@ -1,7 +1,7 @@
 import csv
 import difflib
 
-input_path = "../data/summaries_with_defects.csv"
+input_path = "../data/private/summaries_with_defects.csv"
 
 with open(input_path, "r", encoding="utf-8") as f_input:
     data = list(csv.DictReader(f_input))

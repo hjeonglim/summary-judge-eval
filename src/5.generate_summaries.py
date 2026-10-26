@@ -10,7 +10,7 @@ load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY")
 client = genai.Client(api_key=api_key)
 
-input_path = "../data/eval_dataset.jsonl"
+input_path = "../data/private/eval_dataset.jsonl"
 output_path = "../data/model_summary.jsonl"
 template = Path("../prompts/summarize_prompt_v1.txt").read_text(encoding="utf-8")
 

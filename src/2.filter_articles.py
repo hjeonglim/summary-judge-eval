@@ -2,9 +2,9 @@ import json
 from enum import Enum
 from collections import Counter
 
-raw_data = "../data/raw_eval_data_articles.jsonl"
-rejected = "../data/rejected_articles.jsonl"
-accepted = "../data/accepted_articles.jsonl"
+raw_data = "../data/private/raw_eval_data_articles.jsonl"
+rejected = "../data/private/rejected_articles.jsonl"
+accepted = "../data/private/accepted_articles.jsonl"
 
 class Rejection(str, Enum):
     DUPLICATE = "duplicate"

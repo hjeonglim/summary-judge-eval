@@ -32,8 +32,8 @@ NEWS_RSS_LINKS = {
 "techcrunch": "https://techcrunch.com/feed/",
 }
 
-OUTPUT_FILE = "raw_eval_data_500_articles.jsonl"
-FAILURE_LOG = "fetch_failures.jsonl"
+OUTPUT_FILE = "../data/private/raw_eval_data_articles.jsonl"
+FAILURE_LOG = "../data/private/fetch_failures.jsonl"
 seen_ids = set()
 
 def handleFailed(url):

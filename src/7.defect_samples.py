@@ -5,8 +5,8 @@ import csv
 from collections import Counter
 
 summaries_path = "../data/model_summary.jsonl"
-defect_eligibilities = "../data/summary_defect_targets.csv"
-articles_path = "../data/eval_dataset.jsonl"
+defect_eligibilities = "../data/private/summary_defect_targets.csv"
+articles_path = "../data/private/eval_dataset.jsonl"
 
 with open(summaries_path, "r", encoding="utf-8") as f_in:
     summaries = [json.loads(s) for s in f_in]
