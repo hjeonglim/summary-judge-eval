@@ -24,7 +24,7 @@ LLM judges are widely used to score summaries, but how reliabe are they? This pr
 **Measures per RQ**
 
 - **RQ1:** recall on defective summaries, false-positive rate on clean summaries (see Detection Rules).
-- **RQ2:** exact and within-1 agreement with the human, per criterion; manual re-check of all 2+ point faithfulness gaps against the article.
+- **RQ2:** exact agreement, within-1 agreement and weighted kappa (quadratic) with the human, per criterion; manual re-check of all 2+ point faithfulness gaps against the article.
 - **RQ3:** cost per run and parse failures, compared with RQ1 and RQ2 results.
 
 ## Pre-registered Analysis Rules _(defined 9/22/2026, before analysis)_
@@ -102,14 +102,16 @@ Exact agreement with the human annotator is low on faithfulness and coverage (37
 
 Terra matches the annotator exactly more often, but it also has more large disagreements (2+ points apart): 15 vs Luna's 11 on faithfulness.
 
-Conciseness and coherence agreement is high (71-100%), but the annotator gave most summaries a 5 on these, so high agreement is expected and says little.
+Weighted kappa, which removes agreement expected by chance, tells a different story for coverage: it is low (Luna 0.30, Terra 0.13), so coverage scores agree mostly because everyone gives 4s and 5s. Faithfulness kappa is moderate (Luna 0.59, Terra 0.48). Conciseness kappa is high (0.77-0.85) because both judges and the annotator gave low scores to the same few verbose summaries.
 
 | model         | measure  | faithfulness | coverage    | conciseness  | coherence   |
 | ------------- | -------- | ------------ | ----------- | ------------ | ----------- |
 | gpt-5.6-luna  | exact    | 37% (26/70)  | 39% (27/70) | 84% (59/70)  | 71% (50/70) |
 | gpt-5.6-luna  | within-1 | 84% (59/70)  | 91% (64/70) | 99% (69/70)  | 99% (69/70) |
+| gpt-5.6-luna  | kappa    | 0.59         | 0.30        | 0.77         | 0.53        |
 | gpt-5.6-terra | exact    | 49% (34/70)  | 49% (34/70) | 80% (56/70)  | 73% (51/70) |
 | gpt-5.6-terra | within-1 | 79% (55/70)  | 87% (61/70) | 100% (70/70) | 97% (68/70) |
+| gpt-5.6-terra | kappa    | 0.48         | 0.13        | 0.85         | 0.48        |
 
 The agreement numbers above treat one annotator as ground truth. To test
 that, I re-adjudicated all 2+ point faithfulness disagreements (20 summaries, 26 judge rows)
@@ -146,6 +148,7 @@ against the source article, judging the LLM judges and the annotator's original 
 | False positives (RQ1)            | 37/150 | 40/150 |
 | Faithfulness exact (RQ2)         | 49%    | 37%    |
 | Faithfulness within-1 (RQ2)      | 79%    | 84%    |
+| Faithfulness kappa (RQ2)         | 0.48   | 0.59   |
 | Correct on re-check (RQ2)        | 2/15   | 4/11   |
 
 **Caveat:** Differences between the judges are small and based on samll samples (50 defects, 70 human-scored summaries), so "about the same" is the safe reading.
@@ -153,7 +156,7 @@ against the source article, judging the LLM judges and the annotator's original 
 ## Conclusion
 
 - **RQ1:** Both judges catch blatant defects, but miss about half of the subtle ones. About 1 in 4 clean summaries get flagged, and some of those flags are real errors.
-- **RQ2:** Judges rarely match the human's exact score but are usually within 1 point. On large disagreements, no rater (judges or human) was reliably right.
+- **RQ2:** Judges rarely match the human's exact score but are usually within 1 point. Beyond chance, agreement is moderate on faithfulness and weak on coverage. On large disagreements, no rater (judges or human) was reliably right.
 - **RQ3:** Luna costs about 9x less than Terra and performs about the same, so the cheaper judge is the better choice here.
 
 ## Implications
